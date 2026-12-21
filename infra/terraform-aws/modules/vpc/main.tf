@@ -19,7 +19,7 @@ resource "aws_vpc" "this" {
     precondition {
       condition = (
         length(var.public_subnet_cidrs) == length(var.azs) &&
-        length(var.private_subnet_cidrs) == length(var.azs)
+        (length(var.private_subnet_cidrs) == 0 || length(var.private_subnet_cidrs) == length(var.azs))
       )
       error_message = "public_subnet_cidrs and private_subnet_cidrs must have the same number of entries as azs."
     }
