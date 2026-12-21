@@ -1,11 +1,11 @@
 # ---------------------------------------------------------------------------
-# Security group: PUBLIC EC2
-#   Inbound: only what is listed in var.public_ingress_rules
-#   Outbound: all
+# Security group: PUBLIC EC2 (created only when public_instances is non-empty)
 # ---------------------------------------------------------------------------
 resource "aws_security_group" "public" {
+  count = length(var.public_instances) > 0 ? 1 : 0
+
   name        = "${var.name}-public-ec2-sg"
-  description = "Security group for the public EC2"
+  description = "Security group for public EC2 instances"
   vpc_id      = var.vpc_id
 
   tags = merge(var.tags, {
@@ -14,7 +14,6 @@ resource "aws_security_group" "public" {
 }
 
 locals {
-  # Flatten each rule's cidr_blocks into one entry per (rule, cidr) pair
   public_ingress_flat = {
     for pair in flatten([
       for idx, rule in var.public_ingress_rules : [
@@ -32,9 +31,9 @@ locals {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "public" {
-  for_each = local.public_ingress_flat
+  for_each = length(var.public_instances) > 0 ? local.public_ingress_flat : {}
 
-  security_group_id = aws_security_group.public.id
+  security_group_id = aws_security_group.public[0].id
   description       = each.value.description
   ip_protocol       = each.value.protocol
   from_port         = each.value.from_port
@@ -47,7 +46,9 @@ resource "aws_vpc_security_group_ingress_rule" "public" {
 }
 
 resource "aws_vpc_security_group_egress_rule" "public_all" {
-  security_group_id = aws_security_group.public.id
+  count = length(var.public_instances) > 0 ? 1 : 0
+
+  security_group_id = aws_security_group.public[0].id
   description       = "Allow all outbound"
   ip_protocol       = "-1"
   cidr_ipv4         = "0.0.0.0/0"
@@ -58,13 +59,13 @@ resource "aws_vpc_security_group_egress_rule" "public_all" {
 }
 
 # ---------------------------------------------------------------------------
-# Security group: PRIVATE EC2
-#   Inbound: SSH (22) from within the VPC only
-#   Outbound: all (reaches the internet via NAT Gateway)
+# Security group: PRIVATE EC2 (created only when private_instances is non-empty)
 # ---------------------------------------------------------------------------
 resource "aws_security_group" "private" {
+  count = length(var.private_instances) > 0 ? 1 : 0
+
   name        = "${var.name}-private-ec2-sg"
-  description = "Security group for the private EC2"
+  description = "Security group for private EC2 instances"
   vpc_id      = var.vpc_id
 
   tags = merge(var.tags, {
@@ -73,7 +74,9 @@ resource "aws_security_group" "private" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "private_ssh_from_vpc" {
-  security_group_id = aws_security_group.private.id
+  for_each = length(var.private_instances) > 0 ? var.private_instances : {}
+
+  security_group_id = aws_security_group.private[0].id
   description       = "SSH from within the VPC"
   ip_protocol       = "tcp"
   from_port         = 22
@@ -81,12 +84,14 @@ resource "aws_vpc_security_group_ingress_rule" "private_ssh_from_vpc" {
   cidr_ipv4         = var.vpc_cidr_block
 
   tags = merge(var.tags, {
-    Name = "${var.name}-private-ec2-ssh-from-vpc"
+    Name = "${var.name}-private-ec2-ssh-${each.key}"
   })
 }
 
 resource "aws_vpc_security_group_egress_rule" "private_all" {
-  security_group_id = aws_security_group.private.id
+  count = length(var.private_instances) > 0 ? 1 : 0
+
+  security_group_id = aws_security_group.private[0].id
   description       = "Allow all outbound"
   ip_protocol       = "-1"
   cidr_ipv4         = "0.0.0.0/0"
@@ -97,47 +102,51 @@ resource "aws_vpc_security_group_egress_rule" "private_all" {
 }
 
 # ---------------------------------------------------------------------------
-# Public EC2 (in public subnet, has a public IP)
+# Public EC2 instances (for_each)
 # ---------------------------------------------------------------------------
 resource "aws_instance" "public" {
-  ami                         = var.ami_id
-  instance_type               = var.public_instance_type
-  subnet_id                   = var.public_subnet_id
-  vpc_security_group_ids      = [aws_security_group.public.id]
+  for_each = var.public_instances
+
+  ami                         = coalesce(each.value.ami_id, var.ami_id)
+  instance_type               = coalesce(each.value.instance_type, var.default_public_instance_type)
+  subnet_id                   = each.value.subnet_id
+  vpc_security_group_ids      = [aws_security_group.public[0].id]
   associate_public_ip_address = true
   key_name                    = var.key_name
 
   root_block_device {
-    volume_size = var.public_root_volume_size
+    volume_size = coalesce(each.value.root_volume_size, var.public_root_volume_size)
     volume_type = "gp3"
     encrypted   = true
   }
 
-  tags = merge(var.tags, {
-    Name = "${var.name}-public-ec2"
+  tags = merge(var.tags, each.value.tags, {
+    Name = "${var.name}-public-${each.key}"
     Tier = "public"
   })
 }
 
 # ---------------------------------------------------------------------------
-# Private EC2 (in private subnet, no public IP)
+# Private EC2 instances (for_each)
 # ---------------------------------------------------------------------------
 resource "aws_instance" "private" {
-  ami                         = var.ami_id
-  instance_type               = var.private_instance_type
-  subnet_id                   = var.private_subnet_id
-  vpc_security_group_ids      = [aws_security_group.private.id]
+  for_each = var.private_instances
+
+  ami                         = coalesce(each.value.ami_id, var.ami_id)
+  instance_type               = coalesce(each.value.instance_type, var.default_private_instance_type)
+  subnet_id                   = each.value.subnet_id
+  vpc_security_group_ids      = [aws_security_group.private[0].id]
   associate_public_ip_address = false
   key_name                    = var.key_name
 
   root_block_device {
-    volume_size = var.private_root_volume_size
+    volume_size = coalesce(each.value.root_volume_size, var.private_root_volume_size)
     volume_type = "gp3"
     encrypted   = true
   }
 
-  tags = merge(var.tags, {
-    Name = "${var.name}-private-ec2"
+  tags = merge(var.tags, each.value.tags, {
+    Name = "${var.name}-private-${each.key}"
     Tier = "private"
   })
 }
