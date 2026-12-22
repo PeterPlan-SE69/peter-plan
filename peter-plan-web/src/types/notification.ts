@@ -2,7 +2,6 @@
 // ประกาศ 1 รายการ (เครื่องหมาย ? หลังชื่อ แปลว่าไม่ต้องมีก็ได้)
 export interface Announcement {
   id: string
-  kind: 'add' | 'drop'
   important: boolean
   title: string
   subtitle: string

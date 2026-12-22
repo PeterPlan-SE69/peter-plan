@@ -43,8 +43,6 @@ export const FOOTER_COLUMNS: FooterColumnData[] = [
       ],
       [
         { label: 'เอกสารคำร้อง', page: 'documents' },
-        // ยังไม่มีหน้ารีวิวรายวิชา จึงยังกดแล้วไม่ไปไหน
-        { label: 'รีวิวรายวิชา', mobileLabel: 'รีวิววิชา' },
       ],
     ],
   },

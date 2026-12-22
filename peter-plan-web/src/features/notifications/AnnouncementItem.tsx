@@ -1,47 +1,31 @@
-import calendarMinusIcon from '../../assets/icons/notification/calendar-minus.svg'
-import calendarPlusIcon from '../../assets/icons/notification/calendar-plus.svg'
 import type { Announcement } from '../../types/notification.ts'
-
-// ไอคอนและสีพื้นของประกาศแต่ละประเภท (add = เพิ่มวิชา, drop = ลดวิชา)
-const KIND_STYLES = {
-  add: { icon: calendarPlusIcon, background: 'bg-primary-soft' },
-  drop: { icon: calendarMinusIcon, background: 'bg-success-soft' },
-}
 
 // ข้อมูลที่รายการประกาศรับเข้ามา (ใช้เฉพาะไฟล์นี้)
 interface AnnouncementItemProps {
   announcement: Announcement
 }
 
-// แสดงประกาศ 1 รายการ: ไอคอนด้านซ้าย เนื้อหาด้านขวา
+// แสดงประกาศ 1 รายการ เรียงจากบนลงล่าง
 export default function AnnouncementItem({ announcement }: AnnouncementItemProps) {
-  const { kind, important, title, subtitle, period, note, publishedAt } = announcement
-  const { icon, background } = KIND_STYLES[kind]
+  const { important, title, subtitle, period, note, publishedAt } = announcement
 
   return (
-    <div className="flex gap-3 px-4 py-3">
-      <div className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${background}`}>
-        <img alt="" className="size-5" src={icon} />
+    <div className="flex flex-col gap-[3px] py-3.5">
+      {/* แถวบน: ป้าย "สำคัญ" อยู่ซ้าย วันเผยแพร่อยู่ขวา */}
+      <div className="flex items-center justify-between text-[11px] leading-[15px]">
+        {important && <span className="rounded-full bg-[#fce8e4] px-[7px] py-px font-bold text-danger">สำคัญ</span>}
+        {/* ml-auto ทำให้วันที่ชิดขวาเสมอ แม้ไม่มีป้ายสำคัญ */}
+        <span className="ml-auto text-[#615653]">เผยแพร่ {publishedAt}</span>
       </div>
-      <div className="min-w-0 flex-1">
-        {/* ป้าย "สำคัญ" แสดงเฉพาะประกาศที่ important เป็น true */}
-        {important && (
-          <span className="inline-block rounded-md bg-red-100 px-2 text-xs font-bold text-red-700">สำคัญ</span>
-        )}
-        <p className="text-sm font-bold">{title}</p>
-        <p className="text-xs text-muted">{subtitle}</p>
-        <p className="text-sm font-bold">{period}</p>
-        {/* กรอบเขียวเรื่องเงินคืน แสดงเฉพาะประกาศที่มี note */}
-        {note && (
-          <div className="mt-1 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-xs text-green-900">
-            <p>
-              {note.text} <strong>{note.highlight}</strong>
-            </p>
-            <p>{note.extra}</p>
-          </div>
-        )}
-        <p className="mt-1 text-xs text-gray-500">เผยแพร่ {publishedAt}</p>
-      </div>
+      <p className="text-[15px] leading-5 font-bold text-[#2b201c]">{title}</p>
+      <p className="text-xs leading-[17px] text-[#615653]">{subtitle}</p>
+      <p className="text-[13px] leading-[18px] font-bold text-muted">{period}</p>
+      {/* กรอบเรื่องเงินคืน แสดงเฉพาะประกาศที่มี note */}
+      {note && (
+        <p className="rounded-[7px] bg-[#fff5ee] px-[7px] py-[5px] text-xs leading-4">
+          {note.text} <strong>{note.highlight}</strong> {note.extra}
+        </p>
+      )}
     </div>
   )
 }
