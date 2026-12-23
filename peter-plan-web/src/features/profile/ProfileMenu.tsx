@@ -44,6 +44,7 @@ export default function ProfileMenu({ student, open, onToggle }: ProfileMenuProp
               </li>
             ))}
           </ul>
+          {/* API: ออกจากระบบ ตอนนี้กดแล้วยังไม่เกิดอะไร */}
           <button type="button" className={`${itemClass} border-t border-line font-bold text-danger`}>ออกจากระบบ</button>
         </DropdownCard>
       )}
