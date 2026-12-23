@@ -3,6 +3,7 @@ import Footer from './components/footer/Footer.tsx'
 import Navbar from './components/Navbar.tsx'
 import { sampleAnnouncements } from './features/notifications/announcements.ts'
 import { sampleStudent } from './features/profile/sampleStudent.ts'
+import CourseSearchPage from './pages/CourseSearchPage.tsx'
 import type { PageId } from './types/navigation.ts'
 
 // จุดรวมของหน้าเว็บ: จำว่าเลือกเมนูไหนอยู่ แล้วส่งข้อมูลลงไปให้ Navbar และ Footer
@@ -24,8 +25,8 @@ export default function App() {
         announcements={sampleAnnouncements}
         student={sampleStudent}
       />
-      {/* พื้นที่เนื้อหาของแต่ละหน้า ยังว่างอยู่ และดัน footer ลงไปล่างสุด */}
-      <main className="flex-1" />
+      {/* พื้นที่เนื้อหาของแต่ละหน้า และดัน footer ลงไปล่างสุด ตอนนี้มีเฉพาะหน้าคลังวิชาเรียน */}
+      <main className="flex-1">{activePage === 'catalog' && <CourseSearchPage />}</main>
       <Footer onNavigate={navigateFromFooter} />
     </div>
   )
