@@ -16,11 +16,13 @@ variable "azs" {
 variable "public_subnet_cidrs" {
   description = "CIDR blocks for public subnets. Must have one entry per AZ, in the same order as var.azs."
   type        = list(string)
+  default     = []
 }
 
 variable "private_subnet_cidrs" {
   description = "CIDR blocks for private subnets. Must have one entry per AZ, in the same order as var.azs."
   type        = list(string)
+  default     = []
 }
 
 variable "enable_nat_gateway" {
