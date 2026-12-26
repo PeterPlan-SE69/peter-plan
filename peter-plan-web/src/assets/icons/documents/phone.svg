@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="phone" clip-path="url(#clip0_0_110)">
+<path id="Path" d="M12.0788 9.80134L9.33333 10.3333C7.47886 9.40254 6.33333 8.33333 5.66667 6.66667L6.17997 3.91326L5.20968 1.33333L3.39557 1.33333C2.26803 1.33333 1.38086 2.26576 1.59359 3.37306C1.96254 5.29352 2.85434 8.18767 5 10.3333C7.25602 12.5893 10.3954 13.7097 12.477 14.2378C13.6324 14.5309 14.6667 13.6242 14.6667 12.4321L14.6667 10.7875L12.0788 9.80134Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#666666"/>
+</g>
+<defs>
+<clipPath id="clip0_0_110">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

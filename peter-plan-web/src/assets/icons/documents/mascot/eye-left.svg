@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="83.0254" height="43.8652" viewBox="0 0 83.0254 43.8652" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Subtract">
+<path d="M41.5127 0C64.3925 0 82.9477 19.6251 83.0254 43.8652H0C0.07766 19.6252 18.6329 9.27308e-05 41.5127 0Z" fill="#EFEFEF"/>
+<mask id="stroke0_0_125" fill="white">
+<path d="M41.5127 0C64.3925 0 82.9477 19.6251 83.0254 43.8652H0C0.07766 19.6252 18.6329 9.27308e-05 41.5127 0Z"/>
+</mask>
+<path d="M41.5127 0C64.3925 0 82.9477 19.6251 83.0254 43.8652H0C0.07766 19.6252 18.6329 9.27308e-05 41.5127 0Z" stroke-width="4" stroke="black" mask="url(#stroke0_0_125)"/>
+</g>
+</svg>
