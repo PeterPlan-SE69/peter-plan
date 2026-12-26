@@ -17,7 +17,9 @@ export default function ContactSection({ groups }: { groups: ContactGroup[] }) {
   const facultyOptions = unique(allContacts.map((contact) => contact.faculty))
   // ตัวเลือกภาค แสดงเฉพาะภาคของคณะที่เลือก (ถ้าเลือกคณะไว้)
   const departmentOptions = unique(
-    allContacts.filter((contact) => !faculty || contact.faculty === faculty).map((contact) => contact.department),
+    allContacts
+      .filter((contact) => !faculty || contact.faculty === faculty)
+      .flatMap((contact) => (contact.department ? [contact.department] : [])),
   )
 
   // เปลี่ยนคณะแล้วล้างภาคที่เลือกไว้ เพราะภาคเดิมอาจไม่อยู่ในคณะใหม่
@@ -39,17 +41,24 @@ export default function ContactSection({ groups }: { groups: ContactGroup[] }) {
 
   return (
     <section>
-      <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-        <h2 className="flex items-center gap-2 text-2xl font-bold sm:text-[28px] text-ink">
-          <img alt="" src={phoneIcon} className="size-6" />
+      {/* มือถือ: หัวข้ออยู่บรรทัดเดียว ตัวกรองอยู่บรรทัดถัดไป / จอคอม: อยู่แถวเดียวกัน */}
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-center">
+        <h2 className="flex items-center gap-2 text-xl leading-[32.4px] font-bold text-ink lg:text-[28px] lg:leading-normal">
+          <img alt="" src={phoneIcon} className="hidden size-6 lg:block" />
           ติดต่อ
         </h2>
-        <FilterSelect label="คณะ" options={facultyOptions} value={faculty} onChange={changeFaculty} />
-        <FilterSelect label="ภาค" options={departmentOptions} value={department} onChange={setDepartment} />
+        <div className="flex gap-3 lg:gap-5">
+          <FilterSelect label="คณะ" options={facultyOptions} value={faculty} onChange={changeFaculty} />
+          {/* ซ่อนตัวกรองภาค ถ้าคณะที่เลือกไม่มีภาค */}
+          {departmentOptions.length > 0 && (
+            <FilterSelect label="ภาค" options={departmentOptions} value={department} onChange={setDepartment} />
+          )}
+        </div>
       </div>
 
-      {/* กรอบขาวกรอบเดียวครอบทุกกลุ่ม: มุมโค้งแค่ด้านนอก ระหว่างกลุ่มเป็นเส้นตรง */}
-      <div className="mt-4 divide-y divide-[#eee] overflow-hidden rounded-xl border border-[#e8e8e8] bg-white">
+      {/* มือถือ: การ์ดแยกใบ ห่างกัน 20px
+          จอคอม: กรอบขาวกรอบเดียวครอบทุกกลุ่ม มุมโค้งแค่ด้านนอก ระหว่างกลุ่มเป็นเส้นตรง */}
+      <div className="mt-5 flex flex-col gap-5 lg:mt-4 lg:gap-0 lg:divide-y lg:divide-[#eee] lg:overflow-hidden lg:rounded-xl lg:border lg:border-[#e8e8e8] lg:bg-white">
         {filteredGroups.map((group) => (
           <ContactCard key={group.id} contacts={group.contacts} />
         ))}
