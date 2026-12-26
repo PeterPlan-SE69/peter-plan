@@ -14,14 +14,16 @@ interface MobileMenuProps extends MenuNavigationProps {
   // เมนูเปิดอยู่ไหม
   open: boolean
   onClose: () => void
-  student: Student
+  // null = ยังไม่ได้เข้าสู่ระบบ
+  student: Student | null
+  onLogout: () => void
 }
 
 const dividerClass = 'mr-[25px] ml-6 h-px shrink-0 bg-[#dee0e3]'
 const headingClass = 'px-[27px] text-sm leading-[22px] text-subtle'
 
 // เมนูแฮมเบอร์เกอร์บนมือถือ เลื่อนออกมาจากด้านขวา
-export default function MobileMenu({ open, activePage, onNavigate, onClose, student }: MobileMenuProps) {
+export default function MobileMenu({ open, activePage, onNavigate, onClose, student, onLogout }: MobileMenuProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 
   // เปิดเมนูแล้วย้ายโฟกัสไปที่ปุ่มปิด สำหรับคนใช้คีย์บอร์ด
@@ -48,16 +50,30 @@ export default function MobileMenu({ open, activePage, onNavigate, onClose, stud
           <img alt="" className="size-6" src={closeIcon} />
         </button>
 
-        {/* รูป ชื่อ และรหัสนักศึกษา */}
-        <div className="mt-4 flex gap-[18px] px-[27px]">
+        {/* รูปโปรไฟล์ ด้านขวาเป็นชื่อและรหัสนักศึกษา ถ้ายังไม่เข้าสู่ระบบเป็นปุ่มเข้าสู่ระบบ */}
+        <div className={`mt-4 flex shrink-0 gap-[18px] px-[27px] ${student ? '' : 'items-center'}`}>
           <div className="relative size-[49px] shrink-0">
             <img alt="" className="absolute inset-0 size-[49px]" src={avatarCircle} />
             <img alt="" className="absolute top-[7px] left-[7px] size-[35px]" src={avatarUser} />
           </div>
-          <div className="min-w-0 pt-px">
-            <p className="text-base leading-[26px] font-medium">{student.name}</p>
-            <p className="mt-px text-sm leading-[22px] text-subtle">{student.studentId}</p>
-          </div>
+          {student ? (
+            <div className="min-w-0 pt-px">
+              <p className="text-base leading-[26px] font-medium">{student.name}</p>
+              <p className="mt-px text-sm leading-[22px] text-subtle">{student.studentId}</p>
+            </div>
+          ) : (
+            <button
+              type="button"
+              aria-current={activePage === 'login' ? 'page' : undefined}
+              onClick={() => {
+                onNavigate('login')
+                onClose()
+              }}
+              className="h-10 w-40 min-w-0 cursor-pointer rounded-full bg-primary text-base whitespace-nowrap text-surface"
+            >
+              เข้าสู่ระบบ
+            </button>
+          )}
         </div>
 
         <div className={`${dividerClass} mt-[17px]`} />
@@ -75,15 +91,20 @@ export default function MobileMenu({ open, activePage, onNavigate, onClose, stud
           />
         ))}
 
-        <div className={`${dividerClass} mt-5`} />
-        <p className={`${headingClass} mt-[19px] mb-2`}>รายการของฉัน</p>
-        {PROFILE_MENU_ITEMS.map((item) => (
-          // ยังไม่มีหน้าให้ไป กดแล้วจึงแค่ปิดเมนู
-          <MobileMenuItem key={item.label} icon={item.icon} label={item.label} onClick={onClose} />
-        ))}
+        {/* รายการของฉันและปุ่มออกจากระบบ มีเฉพาะตอนเข้าสู่ระบบแล้ว */}
+        {student && (
+          <>
+            <div className={`${dividerClass} mt-5`} />
+            <p className={`${headingClass} mt-[19px] mb-2`}>รายการของฉัน</p>
+            {PROFILE_MENU_ITEMS.map((item) => (
+              // ยังไม่มีหน้าให้ไป กดแล้วจึงแค่ปิดเมนู
+              <MobileMenuItem key={item.label} icon={item.icon} label={item.label} onClick={onClose} />
+            ))}
 
-        <div className={`${dividerClass} mt-[61px] mb-1.5`} />
-        <MobileMenuItem icon={logoutIcon} label="ออกจากระบบ" danger />
+            <div className={`${dividerClass} mt-[61px] mb-1.5`} />
+            <MobileMenuItem icon={logoutIcon} label="ออกจากระบบ" danger onClick={onLogout} />
+          </>
+        )}
       </div>
     </div>
   )
