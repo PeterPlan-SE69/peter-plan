@@ -10,5 +10,11 @@
   --color-heading: #111b2e;
   --color-subtle: #596579;
   --color-divider: #e1e5ec;
+  /* สีตาม design system ของโปรเจกต์ (ใช้คู่กับ primary, ink และ subtle ด้านบน) */
+  --color-page: #f5f6f8;
+  --color-surface: #fafafa;
+  --color-field: #f1f1f1;
+  --color-field-border: #c9c9c9;
+  --color-field-focus: #929292;
   --font-sans: "Sarabun", system-ui, sans-serif;
 }
