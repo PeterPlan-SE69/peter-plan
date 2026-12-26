@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useSyncExternalStore } from 'react'
 import bookmarkIcon from '../../assets/icons/search/bookmark-empty.svg'
 import searchIcon from '../../assets/icons/search/search.png'
 import type { Course } from '../../types/course.ts'
@@ -12,12 +12,23 @@ interface CourseSearchBarProps {
   results: Course[]
 }
 
+// จอคอมคือกว้างตั้งแต่ 1024px (ค่าเดียวกับ lg ของ Tailwind)
+const desktopQuery = window.matchMedia('(min-width: 1024px)')
+
+// บอกให้ React วาดใหม่เมื่อความกว้างจอข้ามจุดนี้
+function subscribeDesktop(onChange: () => void) {
+  desktopQuery.addEventListener('change', onChange)
+  return () => desktopQuery.removeEventListener('change', onChange)
+}
+
 // แถบค้นหาวิชา: ช่องพิมพ์พร้อมรายการผลค้นหา และปุ่มวิชาที่บันทึกไว้
 export default function CourseSearchBar({ query, onQueryChange, results }: CourseSearchBarProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   // รายการผลค้นหาเปิดอยู่ไหม
   const [open, setOpen] = useState(false)
   const showResults = open && query.trim() !== ''
+  // ข้อความตัวอย่างในช่องพิมพ์ จอคอมกับมือถือยาวไม่เท่ากัน จึงต้องรู้ความกว้างจอ
+  const isDesktop = useSyncExternalStore(subscribeDesktop, () => desktopQuery.matches)
 
   const changeQuery = (value: string) => {
     onQueryChange(value)
@@ -37,11 +48,11 @@ export default function CourseSearchBar({ query, onQueryChange, results }: Cours
   }
 
   return (
-    // จอแคบกว่า 640px ปุ่มจะลงไปอยู่บรรทัดล่าง
-    <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
-      {/* จองที่สูง 50px ไว้ รายการผลค้นหาจะลอยทับเนื้อหาด้านล่าง ไม่ดันลงไป */}
+    // ช่องค้นหาและปุ่มอยู่แถวเดียวกันทุกขนาดจอ
+    <div className="flex gap-2 lg:gap-4">
+      {/* จองที่ไว้ (มือถือสูง 48px จอคอม 50px) รายการผลค้นหาจะลอยทับเนื้อหาด้านล่าง ไม่ดันลงไป */}
       <div
-        className="relative h-[50px] min-w-0 sm:flex-1"
+        className="relative h-12 min-w-0 flex-1 lg:h-[50px]"
         // โฟกัสย้ายออกไปนอกช่องค้นหา ให้ปิดรายการ
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
@@ -53,13 +64,13 @@ export default function CourseSearchBar({ query, onQueryChange, results }: Cours
           }
         }}
       >
-        {/* ว่าง = พื้นขาวเทา, กำลังพิมพ์หรือมีข้อความ = พื้นสีอ่อน กรอบเป็นสีเดียวกันตลอด */}
+        {/* ว่าง = พื้นขาวเทา, กำลังพิมพ์หรือมีข้อความ = พื้นสีอ่อน กรอบเป็นสีเดียวกันตลอด (มือถือ #C9C9C9, จอคอม #DEDEDE) */}
         <div
-          className={`group absolute inset-x-0 top-0 z-10 overflow-hidden rounded-[25px] border border-[#dedede] focus-within:bg-surface ${query ? 'bg-surface' : 'bg-field'}`}
+          className={`group absolute inset-x-0 top-0 z-10 overflow-hidden rounded-3xl border border-field-border focus-within:bg-surface lg:rounded-[25px] lg:border-[#dedede] ${query ? 'bg-surface' : 'bg-field'}`}
         >
-          <div className="flex h-12 items-center gap-2 px-6">
+          <div className="flex h-[46px] items-center gap-2 px-3 lg:h-12 lg:px-6">
             {/* ใช้ label ครอบ เพื่อให้กดที่ไอคอนแล้วพิมพ์ได้ */}
-            <label className="flex h-full min-w-0 flex-1 items-center gap-3.5">
+            <label className="flex h-full min-w-0 flex-1 items-center gap-3 lg:gap-3.5">
               {/* ใช้รูปแว่นขยายเป็นแม่พิมพ์ (mask) เพื่อให้เปลี่ยนสีได้ */}
               <span
                 aria-hidden="true"
@@ -75,8 +86,8 @@ export default function CourseSearchBar({ query, onQueryChange, results }: Cours
                 onChange={(event) => changeQuery(event.target.value)}
                 onFocus={() => setOpen(true)}
                 onClick={() => setOpen(true)}
-                placeholder="ค้นหาชื่อ หรือรหัสวิชาเรียนที่สนใจ เช่น GEN111 หรือ วิชาการเขียนโปรแกรมเบื้องต้น"
-                className="w-full min-w-0 text-ellipsis bg-transparent text-base text-ink outline-none placeholder:text-subtle [&::-webkit-search-cancel-button]:appearance-none"
+                placeholder={isDesktop ? 'ค้นหาชื่อ หรือรหัสวิชาเรียนที่สนใจ เช่น GEN111 หรือ วิชาการเขียนโปรแกรมเบื้องต้น' : 'ค้นหาชื่อ หรือรหัสวิชาเรียนที่สนใจ'}
+                className="w-full min-w-0 text-ellipsis bg-transparent text-sm text-ink outline-none lg:text-base placeholder:text-subtle [&::-webkit-search-cancel-button]:appearance-none"
               />
             </label>
             {/* ปุ่มกากบาท แสดงเมื่อมีข้อความ กดแล้วลบข้อความและพิมพ์ต่อได้ */}
@@ -98,13 +109,13 @@ export default function CourseSearchBar({ query, onQueryChange, results }: Cours
                     // กันไม่ให้ช่องพิมพ์เสียโฟกัสก่อนที่การคลิกจะทำงาน
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={() => selectCourse(course)}
-                    className="min-h-[50px] w-full cursor-pointer px-7 py-3 text-left text-base hover:bg-primary-soft"
+                    className="min-h-12 w-full cursor-pointer px-4 py-3 text-left text-sm hover:bg-primary-soft lg:min-h-[50px] lg:px-7 lg:text-base"
                   >
                     {course.code} {course.name}
                   </button>
                 </li>
               ))}
-              {results.length === 0 && <li className="px-7 py-3 text-base text-subtle">ไม่พบรายวิชา</li>}
+              {results.length === 0 && <li className="px-4 py-3 text-sm text-subtle lg:px-7 lg:text-base">ไม่พบรายวิชา</li>}
             </ul>
           )}
         </div>
@@ -113,10 +124,12 @@ export default function CourseSearchBar({ query, onQueryChange, results }: Cours
       {/* ยังไม่มีหน้าวิชาที่บันทึกไว้ ปุ่มนี้จึงยังกดแล้วไม่เกิดอะไร */}
       <button
         type="button"
-        className="flex h-[50px] w-[182px] shrink-0 cursor-pointer items-center justify-center gap-2.5 self-end rounded-full border border-field-border bg-surface text-base text-ink hover:bg-primary-soft sm:self-start"
+        // มือถือเป็นปุ่มวงกลมมีแต่ไอคอน จอคอมมีข้อความด้วย
+        aria-label="วิชาที่บันทึกไว้"
+        className="flex size-12 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full border border-field-border bg-field text-base text-ink hover:bg-primary-soft lg:h-[50px] lg:w-[182px] lg:bg-surface"
       >
         <img alt="" className="size-6" src={bookmarkIcon} />
-        วิชาที่บันทึกไว้
+        <span className="hidden lg:inline">วิชาที่บันทึกไว้</span>
       </button>
     </div>
   )
