@@ -8,13 +8,14 @@ import { PROFILE_MENU_ITEMS } from './menuItems.ts'
 // ข้อมูลที่เมนูโปรไฟล์รับเข้ามา (ใช้เฉพาะไฟล์นี้)
 interface ProfileMenuProps extends HeaderDropdownProps {
   student: Student
+  onLogout: () => void
 }
 
 // สไตล์ที่ปุ่มในเมนูใช้ร่วมกัน
 const itemClass = 'flex h-12 w-full cursor-pointer items-center gap-3 px-4 text-left text-sm hover:bg-primary-soft'
 
 // ปุ่มรูปคน กดแล้วเปิดเมนูโปรไฟล์
-export default function ProfileMenu({ student, open, onToggle }: ProfileMenuProps) {
+export default function ProfileMenu({ student, open, onToggle, onLogout }: ProfileMenuProps) {
   return (
     <div className="size-11">
       <button
@@ -44,8 +45,7 @@ export default function ProfileMenu({ student, open, onToggle }: ProfileMenuProp
               </li>
             ))}
           </ul>
-          {/* API: ออกจากระบบ ตอนนี้กดแล้วยังไม่เกิดอะไร */}
-          <button type="button" className={`${itemClass} border-t border-line font-bold text-danger`}>ออกจากระบบ</button>
+          <button type="button" onClick={onLogout} className={`${itemClass} border-t border-line font-bold text-danger`}>ออกจากระบบ</button>
         </DropdownCard>
       )}
     </div>
