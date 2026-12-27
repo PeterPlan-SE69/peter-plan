@@ -4,6 +4,7 @@ import RecommendPage from './pages/RecommendPage.tsx'
 import Navbar from './components/Navbar.tsx'
 import { sampleAnnouncements } from './features/notifications/announcements.ts'
 import { sampleStudent } from './features/profile/sampleStudent.ts'
+import DocumentsPage from './pages/DocumentsPage.tsx'
 import CourseSearchPage from './pages/CourseSearchPage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
 import type { PageId } from './types/navigation.ts'
@@ -54,6 +55,7 @@ export default function App() {
         {activePage === 'catalog' && <CourseSearchPage />}
         {activePage === 'login' && <LoginPage onLogin={login} />}
         {activePage === 'recommend' && <RecommendPage />}
+        {activePage === 'documents' && <DocumentsPage />}
       </main>
       {/* หน้าเข้าสู่ระบบไม่มี footer ตามดีไซน์ */}
       {activePage !== 'login' && <Footer onNavigate={navigateFromFooter} />}
