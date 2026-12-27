@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Footer from './components/footer/Footer.tsx'
+import RecommendPage from './pages/RecommendPage.tsx'
 import Navbar from './components/Navbar.tsx'
 import { sampleAnnouncements } from './features/notifications/announcements.ts'
 import { sampleStudent } from './features/profile/sampleStudent.ts'
@@ -25,8 +26,11 @@ export default function App() {
         announcements={sampleAnnouncements}
         student={sampleStudent}
       />
-      {/* พื้นที่เนื้อหาของแต่ละหน้า และดัน footer ลงไปล่างสุด ตอนนี้มีเฉพาะหน้าคลังวิชาเรียน */}
-      <main className="flex-1">{activePage === 'catalog' && <CourseSearchPage />}</main>
+      {/* แสดงเนื้อหาตามเมนูที่เลือก โดยใช้ Navbar และ Footer ร่วมกัน */}
+      <main className="flex-1">
+        {activePage === 'catalog' && <CourseSearchPage />}
+        {activePage === 'recommend' && <RecommendPage />}
+      </main>
       <Footer onNavigate={navigateFromFooter} />
     </div>
   )
