@@ -1,6 +1,7 @@
 import type { Announcement } from '../../types/notification.ts'
 
 // ข้อมูลตัวอย่าง ให้เปลี่ยนเป็นข้อมูลจริงเมื่อมี API
+// API: ดึงรายการประกาศ รูปแบบข้อมูลดูที่ types/notification.ts
 export const sampleAnnouncements: Announcement[] = [
   {
     id: 'add-drop',

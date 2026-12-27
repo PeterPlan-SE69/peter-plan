@@ -1,0 +1,81 @@
+# ===== OS =====
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+
+# ===== Editors / IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+
+# ===== Secrets / local env =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+.claude/settings.local.json
+
+# ===== Terraform =====
+# Local provider cache, downloaded modules and plugins
+**/.terraform/
+# State files can contain secrets and should live in a remote backend
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+# Crash logs and saved plans
+crash.log
+crash.*.log
+*.tfplan
+tfplan
+# Variable files often hold secrets or account-specific values
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+!*.tfvars.sample
+# Keep .terraform.lock.hcl tracked: it pins provider versions for the team
+# Override files for local-only tweaks
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# ===== Node.js (peter-plan-web) =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.npm
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+.turbo/
+.cache/
+coverage/
+*.local
+
+# ===== Logs / temp =====
+logs/
+*.log
+tmp/
+temp/
