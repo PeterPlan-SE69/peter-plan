@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Footer from './components/footer/Footer.tsx'
+import RecommendPage from './pages/RecommendPage.tsx'
 import Navbar from './components/Navbar.tsx'
 import { sampleAnnouncements } from './features/notifications/announcements.ts'
 import { sampleStudent } from './features/profile/sampleStudent.ts'
@@ -52,6 +53,7 @@ export default function App() {
       <main className="flex flex-1 flex-col">
         {activePage === 'catalog' && <CourseSearchPage />}
         {activePage === 'login' && <LoginPage onLogin={login} />}
+        {activePage === 'recommend' && <RecommendPage />}
       </main>
       {/* หน้าเข้าสู่ระบบไม่มี footer ตามดีไซน์ */}
       {activePage !== 'login' && <Footer onNavigate={navigateFromFooter} />}
