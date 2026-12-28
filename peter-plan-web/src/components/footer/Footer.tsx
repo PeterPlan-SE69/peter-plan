@@ -1,4 +1,3 @@
-import type { PageNavigationProps } from '../../types/navigation.ts'
 import FooterColumn from './FooterColumn.tsx'
 import { FOOTER_BRAND, FOOTER_COLUMNS } from './footerContent.ts'
 import ResponsiveText from './ResponsiveText.tsx'
@@ -10,7 +9,7 @@ const gridClass = 'grid grid-cols-[184fr_166fr] lg:grid-cols-[570fr_347fr_347fr]
 const containerClass = 'mx-auto w-full max-w-[1440px] px-5 lg:px-6 xl:px-[88px]'
 
 // ส่วนท้ายของเว็บ
-export default function Footer({ onNavigate }: PageNavigationProps) {
+export default function Footer() {
   const { name, description, tagline, slogan, mobileTagline, mobileSlogan } = FOOTER_BRAND
 
   return (
@@ -25,7 +24,7 @@ export default function Footer({ onNavigate }: PageNavigationProps) {
             </p>
           </div>
           {FOOTER_COLUMNS.map((column) => (
-            <FooterColumn key={column.title} column={column} onNavigate={onNavigate} />
+            <FooterColumn key={column.title} column={column} />
           ))}
         </div>
       </div>

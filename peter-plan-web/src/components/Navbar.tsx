@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { NavLink } from 'react-router'
 import menuIcon from '../assets/icons/header/menu.svg'
 import NotificationBell from '../features/notifications/NotificationBell.tsx'
 import ProfileMenu from '../features/profile/ProfileMenu.tsx'
-import type { MenuNavigationProps } from '../types/navigation.ts'
+import { PATHS } from '../paths.ts'
 import type { Announcement } from '../types/notification.ts'
 import type { Student } from '../types/user.ts'
 import Logo from './Logo.tsx'
@@ -11,7 +12,7 @@ import NavButton from './NavButton.tsx'
 import { NAV_ITEMS } from './navItems.ts'
 
 // ข้อมูลที่ Navbar รับมาจาก App.tsx (ใช้เฉพาะไฟล์นี้)
-interface NavbarProps extends MenuNavigationProps {
+interface NavbarProps {
   announcements: Announcement[]
   // null = ยังไม่ได้เข้าสู่ระบบ
   student: Student | null
@@ -22,7 +23,7 @@ interface NavbarProps extends MenuNavigationProps {
 type MenuName = 'notifications' | 'profile' | 'mobile'
 
 // แถบเมนูด้านบน จอกว้าง (1024px ขึ้นไป) แสดงเมนูเรียงกัน จอแคบกว่านั้นแสดงปุ่มแฮมเบอร์เกอร์
-export default function Navbar({ activePage, onNavigate, announcements, student, onLogout }: NavbarProps) {
+export default function Navbar({ announcements, student, onLogout }: NavbarProps) {
   // จำว่ากล่องไหนเปิดอยู่ เก็บค่าเดียว จึงเปิดได้ทีละกล่อง
   const [openMenu, setOpenMenu] = useState<MenuName | null>(null)
   // ใช้อ้างถึงพื้นที่ของกระดิ่งกับโปรไฟล์ เพื่อดูว่าคลิกข้างในหรือข้างนอก
@@ -77,12 +78,8 @@ export default function Navbar({ activePage, onNavigate, announcements, student,
         <nav className="hidden min-w-0 flex-1 overflow-x-auto lg:block xl:mr-[15px] xl:ml-[78px]">
           <ul className="flex">
             {NAV_ITEMS.map((item, index) => (
-              <li key={item.id} className={`flex justify-center py-3 ${index === 0 ? 'flex-7' : 'flex-10'}`}>
-                <NavButton
-                  label={item.label}
-                  active={item.id === activePage}
-                  onClick={() => onNavigate(item.id)}
-                />
+              <li key={item.path} className={`flex justify-center py-3 ${index === 0 ? 'flex-7' : 'flex-10'}`}>
+                <NavButton label={item.label} to={item.path} />
               </li>
             ))}
           </ul>
@@ -108,16 +105,16 @@ export default function Navbar({ activePage, onNavigate, announcements, student,
           ) : (
             // ปกติเป็นปุ่มสีเทา อยู่หน้าเข้าสู่ระบบแล้วเปลี่ยนเป็นสีส้มตัวหนา
             // มือถือไม่มีปุ่มนี้ เข้าสู่ระบบได้จากเมนูแฮมเบอร์เกอร์
-            <button
-              type="button"
-              aria-current={activePage === 'login' ? 'page' : undefined}
-              onClick={() => onNavigate('login')}
-              className={`hidden h-10 w-[118px] cursor-pointer rounded-full text-base whitespace-nowrap text-surface shadow-[0px_4px_16.2px_0px_#00000026] transition-colors duration-300 lg:block ${
-                activePage === 'login' ? 'bg-primary font-bold' : 'bg-muted'
-              }`}
+            <NavLink
+              to={PATHS.login}
+              className={({ isActive }) =>
+                `hidden h-10 w-[118px] items-center justify-center rounded-full text-base whitespace-nowrap text-surface shadow-[0px_4px_16.2px_0px_#00000026] transition-colors duration-300 lg:flex ${
+                  isActive ? 'bg-primary font-bold' : 'bg-muted'
+                }`
+              }
             >
               เข้าสู่ระบบ
-            </button>
+            </NavLink>
           )}
           <button
             type="button"
@@ -130,8 +127,6 @@ export default function Navbar({ activePage, onNavigate, announcements, student,
           </button>
           <MobileMenu
             open={openMenu === 'mobile'}
-            activePage={activePage}
-            onNavigate={onNavigate}
             onClose={closeMenu}
             student={student}
             onLogout={handleLogout}
