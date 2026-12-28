@@ -16,7 +16,7 @@ export default function RecommendIntro() {
           แนะนำสำหรับ<span className="text-primary">คุณโดยเฉพาะ</span>
         </h1>
         <p className="mt-3 max-w-[720px] text-[15px] leading-6 text-[#4f4943] lg:mt-4 lg:text-base">
-          ค้นหาวิชาที่ใช่สำหรับเทอมถัดไป จากวิชาที่บันทึก หมวดที่ยังขาด และรีวิวจากเพื่อน
+          AI เรียนรู้จากวิชาที่คุณบันทึก หมวดที่ยังขาด และรีวิวจากเพื่อน เพื่อหาวิชาที่ใช่สำหรับเทอมถัดไป
         </p>
         <p className="mt-2 text-sm text-[#72523e]">ข้อมูลตัวอย่าง ยังไม่ได้วิเคราะห์จากข้อมูลจริง</p>
       </div>
