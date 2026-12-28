@@ -18,7 +18,6 @@ export default function RecommendIntro() {
         <p className="mt-3 max-w-[720px] text-[15px] leading-6 text-[#4f4943] lg:mt-4 lg:text-base">
           AI เรียนรู้จากวิชาที่คุณบันทึก หมวดที่ยังขาด และรีวิวจากเพื่อน เพื่อหาวิชาที่ใช่สำหรับเทอมถัดไป
         </p>
-        <p className="mt-2 text-sm text-[#72523e]">ข้อมูลตัวอย่าง ยังไม่ได้วิเคราะห์จากข้อมูลจริง</p>
       </div>
       <div className="mt-5 rounded-[18px] bg-white p-[18px] shadow-[0_10px_28px_#783d141a] lg:mt-0 lg:w-2/5 lg:max-w-[420px] lg:shrink-0 lg:p-6">
         <h2 className="font-bold text-[#1f1b16]">พิจารณาจากอะไรบ้าง</h2>
