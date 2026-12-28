@@ -1,16 +1,16 @@
-import type { PageId } from '../../types/navigation.ts'
+import { PATHS } from '../../paths.ts'
 import { BRAND_NAME } from '../brand.ts'
 
-// type สองอันนี้ใช้เฉพาะใน footer
+// type เหล่านี้ใช้เฉพาะใน footer
 // ลิงก์ 1 อัน
-interface FooterLink {
+interface FooterLinkBase {
   label: string
   // ข้อความบนมือถือ ใส่เฉพาะอันที่ต่างจากจอคอม
   mobileLabel?: string
-  // page = หน้าในเว็บของเรา, href = เว็บภายนอก
-  page?: PageId
-  href?: string
 }
+
+// path = หน้าในเว็บของเรา, href = เว็บภายนอก ต้องใส่อย่างใดอย่างหนึ่ง
+type FooterLink = FooterLinkBase & ({ path: string; href?: never } | { href: string; path?: never })
 
 // คอลัมน์ลิงก์ 1 คอลัมน์ โดย rows คือแต่ละบรรทัด และ 1 บรรทัดมีได้หลายลิงก์
 export interface FooterColumnData {
@@ -34,15 +34,15 @@ export const FOOTER_COLUMNS: FooterColumnData[] = [
     title: 'สำรวจ',
     rows: [
       [
-        { label: 'หน้าแรก', page: 'home' },
-        { label: 'คลังวิชาเรียน', page: 'catalog' },
+        { label: 'หน้าแรก', path: PATHS.home },
+        { label: 'คลังวิชาเรียน', path: PATHS.catalog },
       ],
       [
-        { label: 'วิชาแนะนำ', page: 'recommend' },
-        { label: 'วางแผนตารางเรียน', page: 'planner' },
+        { label: 'วิชาแนะนำ', path: PATHS.recommend },
+        { label: 'วางแผนตารางเรียน', path: PATHS.planner },
       ],
       [
-        { label: 'เอกสารคำร้อง', page: 'documents' },
+        { label: 'เอกสารคำร้อง', path: PATHS.documents },
       ],
     ],
   },

@@ -1,16 +1,17 @@
 import { useEffect, useRef } from 'react'
+import { NavLink } from 'react-router'
 import avatarCircle from '../../assets/icons/profile/avatar-circle.svg'
 import avatarUser from '../../assets/icons/profile/avatar-user.svg'
 import logoutIcon from '../../assets/icons/navigation/logout.svg'
 import closeIcon from '../../assets/icons/header/menu-active.svg'
 import { PROFILE_MENU_ITEMS } from '../../features/profile/menuItems.ts'
-import type { MenuNavigationProps } from '../../types/navigation.ts'
+import { PATHS } from '../../paths.ts'
 import type { Student } from '../../types/user.ts'
 import { NAV_ITEMS } from '../navItems.ts'
 import MobileMenuItem from './MobileMenuItem.tsx'
 
 // ข้อมูลที่เมนูมือถือรับเข้ามา (ใช้เฉพาะไฟล์นี้)
-interface MobileMenuProps extends MenuNavigationProps {
+interface MobileMenuProps {
   // เมนูเปิดอยู่ไหม
   open: boolean
   onClose: () => void
@@ -23,7 +24,7 @@ const dividerClass = 'mr-[25px] ml-6 h-px shrink-0 bg-[#dee0e3]'
 const headingClass = 'px-[27px] text-sm leading-[22px] text-subtle'
 
 // เมนูแฮมเบอร์เกอร์บนมือถือ เลื่อนออกมาจากด้านขวา
-export default function MobileMenu({ open, activePage, onNavigate, onClose, student, onLogout }: MobileMenuProps) {
+export default function MobileMenu({ open, onClose, student, onLogout }: MobileMenuProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 
   // เปิดเมนูแล้วย้ายโฟกัสไปที่ปุ่มปิด สำหรับคนใช้คีย์บอร์ด
@@ -62,17 +63,13 @@ export default function MobileMenu({ open, activePage, onNavigate, onClose, stud
               <p className="mt-px text-sm leading-[22px] text-subtle">{student.studentId}</p>
             </div>
           ) : (
-            <button
-              type="button"
-              aria-current={activePage === 'login' ? 'page' : undefined}
-              onClick={() => {
-                onNavigate('login')
-                onClose()
-              }}
-              className="h-10 w-40 min-w-0 cursor-pointer rounded-full bg-primary text-base whitespace-nowrap text-surface"
+            <NavLink
+              to={PATHS.login}
+              onClick={onClose}
+              className="flex h-10 w-40 min-w-0 items-center justify-center rounded-full bg-primary text-base whitespace-nowrap text-surface"
             >
               เข้าสู่ระบบ
-            </button>
+            </NavLink>
           )}
         </div>
 
@@ -80,14 +77,11 @@ export default function MobileMenu({ open, activePage, onNavigate, onClose, stud
         <p className={`${headingClass} mt-[15px] mb-2`}>เมนูหลัก</p>
         {NAV_ITEMS.map((item) => (
           <MobileMenuItem
-            key={item.id}
+            key={item.path}
             icon={item.icon}
             label={item.mobileLabel ?? item.label}
-            current={item.id === activePage}
-            onClick={() => {
-              onNavigate(item.id)
-              onClose()
-            }}
+            to={item.path}
+            onClick={onClose}
           />
         ))}
 
