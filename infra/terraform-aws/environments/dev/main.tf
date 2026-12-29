@@ -24,7 +24,7 @@ module "ec2" {
 
   public_instances = {
     # EC2 ตัวที่ 1 อยู่ public subnet AZ a
-    test_a = {
+    WEB_EC2 = {
       subnet_id     = module.vpc.public_subnet_ids[0]
       instance_type = "t3.small"
 
@@ -38,7 +38,7 @@ module "ec2" {
     }
 
     # EC2 ตัวที่ 2 อยู่ public subnet AZ b
-    test_b = {
+    DB_EC2 = {
       subnet_id     = module.vpc.public_subnet_ids[1]
       instance_type = "t3.small"
 
