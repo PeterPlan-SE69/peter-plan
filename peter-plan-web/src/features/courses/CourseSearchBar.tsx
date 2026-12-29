@@ -2,6 +2,7 @@ import { useRef, useState, useSyncExternalStore } from 'react'
 import bookmarkIcon from '../../assets/icons/search/bookmark-empty.svg'
 import searchIcon from '../../assets/icons/search/search.png'
 import type { Course } from '../../types/course.ts'
+import Icon from '../recommend/Icon.tsx'
 
 // ข้อมูลที่แถบค้นหารับเข้ามา (ใช้เฉพาะไฟล์นี้)
 interface CourseSearchBarProps {
@@ -10,6 +11,11 @@ interface CourseSearchBarProps {
   onQueryChange: (query: string) => void
   // วิชาที่ค้นเจอจากคำที่พิมพ์
   results: Course[]
+  // กดเลือกวิชาจากผลค้นหา
+  onSelect: (course: Course) => void
+  // กำลังดูวิชาที่บันทึกไว้อยู่ไหม และกดปุ่มเพื่อสลับ
+  savedActive: boolean
+  onToggleSavedView: () => void
 }
 
 // จอคอมคือกว้างตั้งแต่ 1024px (ค่าเดียวกับ lg ของ Tailwind)
@@ -22,7 +28,7 @@ function subscribeDesktop(onChange: () => void) {
 }
 
 // แถบค้นหาวิชา: ช่องพิมพ์พร้อมรายการผลค้นหา และปุ่มวิชาที่บันทึกไว้
-export default function CourseSearchBar({ query, onQueryChange, results }: CourseSearchBarProps) {
+export default function CourseSearchBar({ query, onQueryChange, results, onSelect, savedActive, onToggleSavedView }: CourseSearchBarProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   // รายการผลค้นหาเปิดอยู่ไหม
   const [open, setOpen] = useState(false)
@@ -38,13 +44,6 @@ export default function CourseSearchBar({ query, onQueryChange, results }: Cours
   const clearQuery = () => {
     onQueryChange('')
     inputRef.current?.focus()
-  }
-
-  // เลือกวิชา: ใส่รหัสวิชาลงในช่อง แล้วปิดรายการ
-  // API: ถ้ามีหน้ารายละเอียดวิชา ให้พาไปหน้านั้นและดึงข้อมูลวิชาด้วยรหัสนี้
-  const selectCourse = (course: Course) => {
-    onQueryChange(course.code)
-    setOpen(false)
   }
 
   return (
@@ -108,7 +107,7 @@ export default function CourseSearchBar({ query, onQueryChange, results }: Cours
                     type="button"
                     // กันไม่ให้ช่องพิมพ์เสียโฟกัสก่อนที่การคลิกจะทำงาน
                     onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => selectCourse(course)}
+                    onClick={() => onSelect(course)}
                     className="min-h-12 w-full cursor-pointer px-4 py-3 text-left text-sm hover:bg-primary-soft lg:min-h-[50px] lg:px-7 lg:text-base"
                   >
                     {course.code} {course.name}
@@ -120,15 +119,18 @@ export default function CourseSearchBar({ query, onQueryChange, results }: Cours
           )}
         </div>
       </div>
-      {/* API: ต้องใช้รายการวิชาที่ผู้ใช้บันทึกไว้ */}
-      {/* ยังไม่มีหน้าวิชาที่บันทึกไว้ ปุ่มนี้จึงยังกดแล้วไม่เกิดอะไร */}
+      {/* สลับไปดูวิชาที่บันทึกไว้ กดซ้ำเพื่อกลับ ตอนเปิดอยู่เป็นสีส้ม */}
       <button
         type="button"
         // มือถือเป็นปุ่มวงกลมมีแต่ไอคอน จอคอมมีข้อความด้วย
         aria-label="วิชาที่บันทึกไว้"
-        className="flex size-12 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full border border-field-border bg-field text-base text-ink hover:bg-primary-soft lg:h-[50px] lg:w-[182px] lg:bg-surface"
+        aria-pressed={savedActive}
+        onClick={onToggleSavedView}
+        className={`flex size-12 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full border text-base hover:bg-primary-soft motion-safe:transition-colors lg:h-[50px] lg:w-[182px] lg:bg-surface ${
+          savedActive ? 'border-primary bg-surface text-primary' : 'border-field-border bg-field text-ink'
+        }`}
       >
-        <img alt="" className="size-6" src={bookmarkIcon} />
+        <Icon src={bookmarkIcon} className={`size-6 ${savedActive ? '' : 'text-muted'}`} />
         <span className="hidden lg:inline">วิชาที่บันทึกไว้</span>
       </button>
     </div>

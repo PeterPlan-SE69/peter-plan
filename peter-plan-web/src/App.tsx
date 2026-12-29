@@ -4,9 +4,11 @@ import Footer from './components/footer/Footer.tsx'
 import RecommendPage from './pages/RecommendPage.tsx'
 import Navbar from './components/Navbar.tsx'
 import { sampleAnnouncements } from './features/notifications/announcements.ts'
+import { sampleSavedCodes } from './features/courses/sampleCourses.ts'
 import { sampleStudent } from './features/profile/sampleStudent.ts'
 import { PATHS } from './paths.ts'
 import DocumentsPage from './pages/DocumentsPage.tsx'
+import CourseDetailPage from './pages/CourseDetailPage.tsx'
 import CourseSearchPage from './pages/CourseSearchPage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
 import type { Student } from './types/user.ts'
@@ -21,6 +23,15 @@ export default function App() {
   // API (SSO): ตอนเปิดเว็บ และตอนที่ SSO ส่งผู้ใช้กลับมา ให้ถาม backend ว่าใครล็อกอินอยู่
   // ถ้ามีให้ใส่ข้อมูลใน student ถ้าไม่มีให้เป็น null ตอนนี้รีเฟรชหน้าแล้วสถานะจะหาย
   const [student, setStudent] = useState<Student | null>(null)
+
+  // รหัสวิชาที่บันทึกไว้ เก็บที่นี่เพราะหน้าคลังและหน้ารายละเอียดวิชาใช้ร่วมกัน
+  // API: ดึงรายการของผู้ใช้ที่ล็อกอินอยู่ ตอนนี้เป็นข้อมูลตัวอย่าง และรีเฟรชแล้วจะกลับเป็นค่าเดิม
+  const [savedCodes, setSavedCodes] = useState(sampleSavedCodes)
+
+  // บันทึก หรือเอาออกถ้าบันทึกไว้แล้ว
+  // API: ส่งรหัสวิชาไปให้ backend บันทึกหรือลบด้วย
+  const toggleSaved = (code: string) =>
+    setSavedCodes((codes) => (codes.includes(code) ? codes.filter((item) => item !== code) : [...codes, code]))
 
   // API (SSO): จุดเริ่มเข้าสู่ระบบด้วย SSO ของมหาวิทยาลัย ตอนนี้ใช้ข้อมูลตัวอย่างไปก่อน
   // 1. เปลี่ยนบรรทัดข้างล่างเป็นพาผู้ใช้ไปหน้า SSO ของ KMUTT (ใช้ลิงก์จาก backend)
@@ -40,8 +51,9 @@ export default function App() {
 
   // กดลิงก์ไปหน้าใหม่แล้วเริ่มที่บนสุดของหน้า
   // POP = กดย้อนกลับ/ไปข้างหน้า หรือรีเฟรช ปล่อยให้เบราว์เซอร์จำตำแหน่งเดิมเอง
+  // keepScroll = แค่เปลี่ยนตัวกรองหรือแท็บในหน้าเดิม ไม่ต้องเลื่อน
   useEffect(() => {
-    if (navigationType !== 'POP') window.scrollTo(0, 0)
+    if (navigationType !== 'POP' && !location.state?.keepScroll) window.scrollTo(0, 0)
   }, [location, navigationType])
 
   return (
@@ -55,7 +67,8 @@ export default function App() {
           <Route path={PATHS.home} element={null} />
           <Route path={PATHS.planner} element={null} />
           <Route path={PATHS.recommend} element={<RecommendPage />} />
-          <Route path={PATHS.catalog} element={<CourseSearchPage />} />
+          <Route path={PATHS.catalog} element={<CourseSearchPage savedCodes={savedCodes} onToggleSaved={toggleSaved} />} />
+          <Route path={PATHS.courseDetail} element={<CourseDetailPage savedCodes={savedCodes} onToggleSaved={toggleSaved} />} />
           <Route path={PATHS.documents} element={<DocumentsPage />} />
           {/* เข้าสู่ระบบแล้วไม่ต้องเห็นหน้านี้อีก จึงพาไปหน้าแรก (replace = กดย้อนกลับแล้วไม่วนมาหน้านี้) */}
           <Route path={PATHS.login} element={student ? <Navigate to={PATHS.home} replace /> : <LoginPage onLogin={login} />} />
