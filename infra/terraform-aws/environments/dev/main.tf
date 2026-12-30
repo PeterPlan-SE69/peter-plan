@@ -37,16 +37,6 @@ module "ec2" {
       tags = {}
     }
 
-    # EC2 ตัวที่ 2 อยู่ public subnet AZ b
-    DB_EC2 = {
-      subnet_id     = module.vpc.public_subnet_ids[1]
-      instance_type = "t3.small"
-
-      ami_id           = "ami-060d2f11f8ff1e162"
-      root_volume_size = 20
-
-      tags = {}
-    }
   }
 
   # TODO: เพิ่มกฎ inbound ที่ต้องการ เช่น SSH จาก IP ของคุณ
