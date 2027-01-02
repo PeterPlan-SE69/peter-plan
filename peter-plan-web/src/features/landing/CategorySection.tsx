@@ -7,7 +7,8 @@ import ScrollRow from './ScrollRow.tsx'
 // ส่วน "สำรวจตามหมวด" ของหน้าแนะนำวิชาเรียน (id ของหัวข้อในหน้านั้น)
 const CATEGORIES_LINK = `${PATHS.recommend}#explore-heading`
 
-// หมวดวิชา: ยังไม่มีไฟล์รูปหมวด จึงใช้สีพื้นแทนไปก่อน
+// static: หมวดวิชา 3 หมวดตั้งไว้ในโค้ด ไม่ต้องใช้ API (วิชาในแต่ละหมวดเป็นข้อมูลของหน้าแนะนำวิชาเรียน)
+// ยังไม่มีไฟล์รูปหมวด จึงใช้สีพื้นแทนไปก่อน
 const CATEGORIES = [
   { title: 'ที่สุดของวิชา GEN', code: 'GEN', coverClass: 'bg-[#474740]' },
   { title: 'ที่สุดของวิชาภาษาอังกฤษ', code: 'LNG', coverClass: 'bg-[#7a5848]' },
@@ -41,7 +42,7 @@ export default function CategorySection() {
                 <span className="rounded-full bg-white px-3 py-0.5 text-ink lg:px-4 lg:py-0">{category.code}</span>
               </div>
               <div className="px-4 pt-3 pb-3 lg:px-6 lg:pt-7 lg:pb-5">
-                <h3 className="font-bold lg:border-b lg:border-white/70 lg:pb-3.5 lg:text-[22px]">{category.title}</h3>
+                <h3 className="font-bold text-ink lg:border-b lg:border-white/70 lg:pb-3.5 lg:text-[22px] lg:text-surface">{category.title}</h3>
                 {/* มือถือเป็นปุ่มสีขาว จอคอมเป็นข้อความใต้เส้น */}
                 <p className="mt-2 flex h-[42px] items-center justify-between rounded-full bg-surface px-3.5 text-sm font-bold text-primary lg:mt-2.5 lg:h-auto lg:bg-transparent lg:px-0 lg:text-base lg:text-surface">
                   ดูรายวิชาที่เกี่ยวข้อง

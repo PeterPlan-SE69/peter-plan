@@ -8,6 +8,7 @@ import Icon from '../recommend/Icon.tsx'
 import Arrow from './Arrow.tsx'
 import { CONTAINER } from './layout.ts'
 
+// static: เมนูหลักของเว็บ ตั้งไว้ในโค้ด ไม่ต้องใช้ API
 const FEATURES = [
   { title: 'คลังวิชาเรียน', description: 'ค้นหาวิชาที่อยากเรียน', icon: bookIcon, path: PATHS.catalog },
   { title: 'วางแผนตารางเรียน', description: 'จัดเทอมนี้ให้ลงตัว', icon: clipboardIcon, path: PATHS.planner },

@@ -5,6 +5,7 @@ import Icon from '../recommend/Icon.tsx'
 import Arrow from './Arrow.tsx'
 import { CONTAINER, SECTION_TITLE } from './layout.ts'
 
+// static: ข้อความและลิงก์ตั้งไว้ในโค้ด ไม่ต้องใช้ API
 const CARDS = [
   {
     title: 'เอกสารคำร้อง',
@@ -14,9 +15,14 @@ const CARDS = [
   },
   {
     // ข้อมูลติดต่อของแต่ละวิชาอยู่ในหน้ารายละเอียดวิชา จึงเริ่มจากค้นหาวิชาในคลังก่อน
-    title: 'สำหรับนักศึกษาที่ต้องการติดต่อเรียนนอกภาค',
-    description: 'ค้นหาวิชาที่ต้องการเรียนและดูเงื่อนไขการลง พร้อมกดช่องสำหรับนักศึกษานอกภาค',
-    linkLabel: 'ติดต่อเรียนนอกภาค',
+    title: 'อยากเรียนวิชานอกภาค',
+    // whitespace-nowrap: ไม่ให้ชื่อแท็บถูกตัดไปคนละบรรทัด
+    description: (
+      <>
+        เลือกวิชาที่อยากเรียน แล้วเปิดแท็บ <span className="whitespace-nowrap">"สำหรับนศ.นอกภาค"</span> เพื่อดูช่องทางติดต่อ
+      </>
+    ),
+    linkLabel: 'เลือกวิชาที่อยากเรียน',
     path: PATHS.catalog,
   },
 ]

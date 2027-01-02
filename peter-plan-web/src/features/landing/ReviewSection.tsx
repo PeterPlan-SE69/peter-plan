@@ -5,18 +5,18 @@ import Arrow from './Arrow.tsx'
 import { CONTAINER, PRIMARY_BUTTON, SECTION_TITLE } from './layout.ts'
 import { sampleReview } from './sampleReview.ts'
 
-// ดาว 5 ดวง ระบายสีตามคะแนน (4.7 จาก 5 = ระบาย 94%)
+// ดาว 5 ดวง จำนวนดวงสีส้มปัดจากคะแนน (4.7 = 5 ดวง) ที่เหลือเป็นสีเทา
 function Stars({ rating }: { rating: number }) {
+  const filled = Math.round(rating)
   return (
-    <span role="img" aria-label={`${rating} จาก 5 ดาว`} className="relative inline-block text-xl leading-none tracking-[2px] text-field-border lg:text-[26px]">
-      ★★★★★
-      <span className="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap text-primary" style={{ width: `${(rating / 5) * 100}%` }}>
-        ★★★★★
-      </span>
+    <span role="img" aria-label={`${rating} จาก 5 ดาว`} className="inline-block text-xl leading-none tracking-[2px] text-field-border lg:text-[26px]">
+      <span className="text-primary">{'★'.repeat(filled)}</span>
+      {'★'.repeat(5 - filled)}
     </span>
   )
 }
 
+// API: วิชา คะแนน และรีวิวในการ์ด (ดู sampleReview.ts) ส่วนข้อความอื่นเป็น static
 // ชวนอ่านรีวิว: มือถือเรียง หัวข้อ -> การ์ด -> ปุ่ม จอคอมการ์ดอยู่ซ้าย หัวข้อกับปุ่มอยู่ขวา
 export default function ReviewSection() {
   const { code, name, rating, reviewer, comment } = sampleReview
@@ -47,7 +47,7 @@ export default function ReviewSection() {
               <p className="mt-1">รีวิวรายวิชา</p>
             </div>
             <p className="mt-3 flex items-start gap-2.5 rounded-2xl bg-field px-3 py-2.5 text-sm text-ink lg:mt-1 lg:items-center lg:bg-transparent lg:p-0 lg:text-lg lg:text-subtle">
-              <img alt="" src={userIcon} className="size-6" />
+              <img alt="" src={userIcon} className="size-6 lg:size-7 lg:rounded-full lg:border lg:border-ink lg:p-0.5" />
               {reviewer} : {comment}
             </p>
           </div>
@@ -61,10 +61,10 @@ export default function ReviewSection() {
         </div>
       </article>
 
-      {/* ยังไม่มีหน้ารีวิว จึงพาไปคลังวิชาเรียนก่อน */}
+      {/* พาไปคลังวิชาเรียน แล้วค่อยเลือกวิชาที่อยากดู */}
       <div className="lg:col-start-2 lg:flex lg:justify-center">
         <Link to={PATHS.catalog} className={`${PRIMARY_BUTTON} lg:self-start`}>
-          ดูรีวิวรายวิชา
+          ค้นหาวิชาเรียน
           <Arrow />
         </Link>
       </div>

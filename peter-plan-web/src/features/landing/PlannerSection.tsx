@@ -5,6 +5,7 @@ import { CONTAINER, PRIMARY_BUTTON, SECTION_TITLE } from './layout.ts'
 import PlannerPreview from './PlannerPreview.tsx'
 import WeekPreview from './WeekPreview.tsx'
 
+// static: ข้อความและภาพตัวอย่างตั้งไว้ในโค้ด ไม่ต้องใช้ API
 // ชวนวางแผนตารางเรียน พร้อมภาพตัวอย่างตาราง
 export default function PlannerSection() {
   return (

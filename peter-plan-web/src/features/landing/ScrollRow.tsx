@@ -6,13 +6,15 @@ interface ScrollRowProps {
   label: string
   // จำนวนจุดบอกตำแหน่ง ไม่ใส่ = ไม่มีจุด
   dots?: number
+  // ระยะห่างระหว่างการ์ดบนจอคอม
+  gapClass?: string
   // การ์ดแต่ละใบเป็น <li>
   children: ReactNode
 }
 
 // มือถือ: การ์ดเรียงแถวเดียว ปัดซ้ายขวาได้ มีแถบบอกว่าเลื่อนถึงไหน
 // จอคอม: เป็นตาราง 3 คอลัมน์ ไม่ต้องเลื่อน
-export default function ScrollRow({ label, dots = 0, children }: ScrollRowProps) {
+export default function ScrollRow({ label, dots = 0, gapClass = 'lg:gap-6', children }: ScrollRowProps) {
   const listRef = useRef<HTMLUListElement>(null)
   // size = สัดส่วนที่มองเห็น, start = ตำแหน่งเริ่มของแถบ, progress = เลื่อนไปแล้วเท่าไร (ทุกค่า 0 ถึง 1)
   const [bar, setBar] = useState({ size: 1, start: 0, progress: 0 })
@@ -47,7 +49,7 @@ export default function ScrollRow({ label, dots = 0, children }: ScrollRowProps)
         ref={listRef}
         aria-label={label}
         tabIndex={bar.size < 1 ? 0 : undefined}
-        className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0"
+        className={`-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 ${gapClass}`}
       >
         {children}
       </ul>
