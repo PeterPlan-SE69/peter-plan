@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import Mascot from '../documents/Mascot.tsx'
 
-// ตัวการ์ตูนพูดในกล่องคำพูด และคำอธิบายสีเทาข้างใต้
-export default function MascotMessage({ title, description }: { title: string; description: ReactNode }) {
+// ตัวการ์ตูนพูดในกล่องคำพูด และคำอธิบายสีเทาข้างใต้ (ไม่ใส่ description = ไม่มีคำอธิบาย)
+export default function MascotMessage({ title, description }: { title: string; description?: ReactNode }) {
   return (
     <div className="flex items-start gap-3 lg:gap-6">
       <Mascot small />
@@ -14,7 +14,7 @@ export default function MascotMessage({ title, description }: { title: string; d
           </svg>
           <h1 className="relative text-lg font-bold text-ink">{title}</h1>
         </div>
-        <p className="mt-1.5 text-subtle lg:pl-6">{description}</p>
+        {description && <p className="mt-1.5 text-subtle lg:pl-6">{description}</p>}
       </div>
     </div>
   )

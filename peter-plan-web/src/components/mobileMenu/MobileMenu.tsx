@@ -91,8 +91,8 @@ export default function MobileMenu({ open, onClose, student, onLogout }: MobileM
             <div className={`${dividerClass} mt-5`} />
             <p className={`${headingClass} mt-[19px] mb-2`}>รายการของฉัน</p>
             {PROFILE_MENU_ITEMS.map((item) => (
-              // ยังไม่มีหน้าให้ไป กดแล้วจึงแค่ปิดเมนู
-              <MobileMenuItem key={item.label} icon={item.icon} label={item.label} onClick={onClose} />
+              // เมนูที่ยังไม่มีหน้าให้ไป (ไม่มี path) กดแล้วแค่ปิดเมนู
+              <MobileMenuItem key={item.label} icon={item.icon} label={item.label} to={item.path} onClick={onClose} />
             ))}
 
             <div className={`${dividerClass} mt-[61px] mb-1.5`} />

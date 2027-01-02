@@ -5,6 +5,8 @@ export const PATHS = {
   catalog: '/courses',
   // :code คือรหัสวิชา เช่น /courses/CSS335
   courseDetail: '/courses/:code',
+  // วิชาที่บันทึกไว้ เปิดจากเมนูโปรไฟล์ (รายการของฉัน)
+  saved: '/saved',
   planner: '/planner',
   documents: '/documents',
   login: '/login',
