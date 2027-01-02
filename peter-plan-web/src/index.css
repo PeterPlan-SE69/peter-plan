@@ -16,5 +16,15 @@
   --color-field: #f1f1f1;
   --color-field-border: #c9c9c9;
   --color-field-focus: #929292;
+  /* หัวตัวกรอง และสีตอนเอาเมาส์ไปวางบนแถว */
+  --color-filter: #3d3d3d;
+  --color-hover: #f3f3f3;
+  /* ป้ายประเภทวิชา: พื้น และตัวอักษรสีเดียวกันที่เข้มขึ้น */
+  --color-required: #ffe1c6;
+  --color-required-ink: #b04600;
+  --color-elective: #ffdddd;
+  --color-elective-ink: #b83232;
+  --color-free: #d8efff;
+  --color-free-ink: #1f6e9e;
   --font-sans: "Sarabun", system-ui, sans-serif;
 }

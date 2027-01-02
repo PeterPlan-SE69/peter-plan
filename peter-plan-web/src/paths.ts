@@ -3,6 +3,8 @@ export const PATHS = {
   home: '/',
   recommend: '/recommend',
   catalog: '/courses',
+  // :code คือรหัสวิชา เช่น /courses/CSS335
+  courseDetail: '/courses/:code',
   planner: '/planner',
   documents: '/documents',
   login: '/login',
