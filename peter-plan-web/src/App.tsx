@@ -9,6 +9,7 @@ import { PATHS } from './paths.ts'
 import DocumentsPage from './pages/DocumentsPage.tsx'
 import CourseSearchPage from './pages/CourseSearchPage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
+import LandingPage from './pages/LandingPage.tsx'
 import type { Student } from './types/user.ts'
 
 // จุดรวมของหน้าเว็บ: ดูจาก URL ว่าต้องแสดงหน้าไหน (รายชื่อ URL อยู่ที่ paths.ts)
@@ -44,6 +45,11 @@ export default function App() {
     if (navigationType !== 'POP') window.scrollTo(0, 0)
   }, [location, navigationType])
 
+  // ลิงก์ที่มี # เช่น /recommend#explore-heading ให้เลื่อนไปที่ส่วนนั้นของหน้า (id ตรงกับข้อความหลัง #)
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+  }, [location])
+
   return (
     <div className="flex min-h-screen flex-col bg-white font-sans">
       <Navbar announcements={sampleAnnouncements} student={student} onLogout={logout} />
@@ -51,8 +57,8 @@ export default function App() {
       <main className="flex flex-1 flex-col">
         {/* 1 Route = 1 หน้า: path คือ URL, element คือหน้าที่จะแสดง */}
         <Routes>
-          {/* หน้าแรกและหน้าวางแผนตารางเรียนยังไม่ได้ทำ มีหน้าแล้วให้เปลี่ยน null เป็นหน้านั้น */}
-          <Route path={PATHS.home} element={null} />
+          <Route path={PATHS.home} element={<LandingPage />} />
+          {/* หน้าวางแผนตารางเรียนยังไม่ได้ทำ มีหน้าแล้วให้เปลี่ยน null เป็นหน้านั้น */}
           <Route path={PATHS.planner} element={null} />
           <Route path={PATHS.recommend} element={<RecommendPage />} />
           <Route path={PATHS.catalog} element={<CourseSearchPage />} />
