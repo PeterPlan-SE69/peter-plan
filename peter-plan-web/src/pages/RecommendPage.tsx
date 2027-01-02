@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import ExploreCategories from '../features/recommend/ExploreCategories.tsx'
 import { findCoursesByCodes } from '../features/recommend/findCoursesByCodes.ts'
 import RecommendIntro from '../features/recommend/RecommendIntro.tsx'
@@ -14,7 +15,9 @@ export default function RecommendPage() {
     categories: [] as string[],
   })
   const [dismissedCodes, setDismissedCodes] = useState<string[]>([])
-  const [selectedCategory, setSelectedCategory] = useState(sampleExploreCategories[0].id)
+  // หมวดที่เปิดไว้ตอนเข้าหน้า มาจาก URL เช่น ?category=gen (ลิงก์จากหน้าแรก) ถ้าไม่มีให้เปิดหมวดแรก
+  const [params] = useSearchParams()
+  const [selectedCategory, setSelectedCategory] = useState(params.get('category') ?? sampleExploreCategories[0].id)
 
   const toggleSaved = (section: keyof typeof savedBySection, code: string) => {
     setSavedBySection((current) => {

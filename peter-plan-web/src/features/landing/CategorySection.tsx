@@ -5,17 +5,18 @@ import { CONTAINER, SECTION_TITLE } from './layout.ts'
 import ScrollRow from './ScrollRow.tsx'
 
 // ส่วน "สำรวจตามหมวด" ของหน้าแนะนำวิชาเรียน (id ของหัวข้อในหน้านั้น)
-const CATEGORIES_LINK = `${PATHS.recommend}#explore-heading`
+const EXPLORE_HASH = '#explore-heading'
 
 // static: หมวดวิชา 3 หมวดตั้งไว้ในโค้ด ไม่ต้องใช้ API (วิชาในแต่ละหมวดเป็นข้อมูลของหน้าแนะนำวิชาเรียน)
+// id ต้องตรงกับ id ของหมวดในหน้าแนะนำวิชาเรียน (mockdataRecommendations.ts) เพื่อให้เปิดหมวดนั้นทันที
 // ยังไม่มีไฟล์รูปหมวด จึงใช้สีพื้นแทนไปก่อน
 const CATEGORIES = [
-  { title: 'ที่สุดของวิชา GEN', code: 'GEN', coverClass: 'bg-[#474740]' },
-  { title: 'ที่สุดของวิชาภาษาอังกฤษ', code: 'LNG', coverClass: 'bg-[#7a5848]' },
-  { title: 'ภาษาที่ 3 ก็สำคัญ !', code: 'LNG', coverClass: 'bg-[#1f6e9e]' },
+  { id: 'gen', title: 'ที่สุดของวิชา GEN', code: 'GEN', coverClass: 'bg-[#474740]' },
+  { id: 'english', title: 'ที่สุดของวิชาภาษาอังกฤษ', code: 'LNG', coverClass: 'bg-[#7a5848]' },
+  { id: 'language', title: 'ภาษาที่ 3 ก็สำคัญ !', code: 'LNG', coverClass: 'bg-[#1f6e9e]' },
 ]
 
-// หมวดวิชาที่น่าสนใจ ทุกการ์ดพาไปดูวิชาตามหมวดในหน้าแนะนำวิชาเรียน
+// หมวดวิชาที่น่าสนใจ กดการ์ดแล้วเปิดหมวดนั้นในหน้าแนะนำวิชาเรียน
 export default function CategorySection() {
   return (
     <section aria-labelledby="categories-title" className={`${CONTAINER} pt-14 lg:pb-9`}>
@@ -24,7 +25,7 @@ export default function CategorySection() {
       </h2>
       <div className="mb-3 lg:mb-7 lg:flex lg:items-end lg:justify-between">
         <p className="mt-2 text-subtle lg:text-lg lg:text-ink">ลองสำรวจรายวิชาเหล่านี้ แล้วอ่านรายละเอียดและรีวิวก่อนตัดสินใจ</p>
-        <Link to={CATEGORIES_LINK} className="mt-2 inline-flex min-h-11 items-center gap-4 font-bold text-primary hover:underline lg:min-h-0 lg:gap-1.5">
+        <Link to={`${PATHS.recommend}${EXPLORE_HASH}`} className="mt-2 inline-flex min-h-11 items-center gap-4 font-bold text-primary hover:underline lg:min-h-0 lg:gap-1.5">
           ประเภทวิชาทั้งหมด
           <Arrow className="size-5 lg:hidden" />
           <Arrow type="chevron" className="hidden size-4 lg:block" />
@@ -32,9 +33,9 @@ export default function CategorySection() {
       </div>
       <ScrollRow label="หมวดวิชา">
         {CATEGORIES.map((category) => (
-          <li key={category.title} className="w-[266px] shrink-0 snap-start lg:w-auto">
+          <li key={category.id} className="w-[266px] shrink-0 snap-start lg:w-auto">
             <Link
-              to={CATEGORIES_LINK}
+              to={`${PATHS.recommend}?category=${category.id}${EXPLORE_HASH}`}
               className="group block overflow-hidden rounded-3xl bg-primary text-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink motion-safe:transition hover:shadow-[0px_6px_16px_#00000033] lg:rounded-xl"
             >
               <div className={`flex h-[142px] items-end p-4 text-sm font-bold lg:h-[90px] lg:items-start lg:justify-between lg:px-5 lg:py-2.5 lg:text-base ${category.coverClass}`}>
