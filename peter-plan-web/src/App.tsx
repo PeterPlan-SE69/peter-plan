@@ -10,6 +10,7 @@ import { PATHS } from './paths.ts'
 import DocumentsPage from './pages/DocumentsPage.tsx'
 import CourseDetailPage from './pages/CourseDetailPage.tsx'
 import CourseSearchPage from './pages/CourseSearchPage.tsx'
+import SavedCoursesPage from './pages/SavedCoursesPage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
 import type { Student } from './types/user.ts'
 
@@ -24,7 +25,7 @@ export default function App() {
   // ถ้ามีให้ใส่ข้อมูลใน student ถ้าไม่มีให้เป็น null ตอนนี้รีเฟรชหน้าแล้วสถานะจะหาย
   const [student, setStudent] = useState<Student | null>(null)
 
-  // รหัสวิชาที่บันทึกไว้ เก็บที่นี่เพราะหน้าคลังและหน้ารายละเอียดวิชาใช้ร่วมกัน
+  // รหัสวิชาที่บันทึกไว้ เก็บที่นี่เพราะหน้าคลัง หน้ารายละเอียดวิชา และหน้าวิชาที่บันทึกใช้ร่วมกัน
   // API: ดึงรายการของผู้ใช้ที่ล็อกอินอยู่ ตอนนี้เป็นข้อมูลตัวอย่าง และรีเฟรชแล้วจะกลับเป็นค่าเดิม
   const [savedCodes, setSavedCodes] = useState(sampleSavedCodes)
 
@@ -69,6 +70,7 @@ export default function App() {
           <Route path={PATHS.recommend} element={<RecommendPage />} />
           <Route path={PATHS.catalog} element={<CourseSearchPage savedCodes={savedCodes} onToggleSaved={toggleSaved} />} />
           <Route path={PATHS.courseDetail} element={<CourseDetailPage savedCodes={savedCodes} onToggleSaved={toggleSaved} />} />
+          <Route path={PATHS.saved} element={<SavedCoursesPage savedCodes={savedCodes} onToggleSaved={toggleSaved} />} />
           <Route path={PATHS.documents} element={<DocumentsPage />} />
           {/* เข้าสู่ระบบแล้วไม่ต้องเห็นหน้านี้อีก จึงพาไปหน้าแรก (replace = กดย้อนกลับแล้วไม่วนมาหน้านี้) */}
           <Route path={PATHS.login} element={student ? <Navigate to={PATHS.home} replace /> : <LoginPage onLogin={login} />} />

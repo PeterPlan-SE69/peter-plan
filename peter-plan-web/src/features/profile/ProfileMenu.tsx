@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import DropdownCard from '../../components/DropdownCard.tsx'
 import userActiveIcon from '../../assets/icons/header/user-active.svg'
 import userIcon from '../../assets/icons/header/user.svg'
@@ -38,10 +39,18 @@ export default function ProfileMenu({ student, open, onToggle, onLogout }: Profi
           <ul className="border-t border-line py-2">
             {PROFILE_MENU_ITEMS.map((item) => (
               <li key={item.label}>
-                <button type="button" className={itemClass}>
-                  <img alt="" className="size-5" src={item.icon} />
-                  {item.label}
-                </button>
+                {/* มีหน้าให้ไปเป็นลิงก์ และปิดเมนูหลังกด ยังไม่มีหน้าเป็นปุ่มเฉย ๆ */}
+                {item.path ? (
+                  <Link to={item.path} onClick={onToggle} className={itemClass}>
+                    <img alt="" className="size-5" src={item.icon} />
+                    {item.label}
+                  </Link>
+                ) : (
+                  <button type="button" className={itemClass}>
+                    <img alt="" className="size-5" src={item.icon} />
+                    {item.label}
+                  </button>
+                )}
               </li>
             ))}
           </ul>
